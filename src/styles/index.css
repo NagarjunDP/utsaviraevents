@@ -1,0 +1,263 @@
+@import "./components.css";
+
+:root {
+  /* Color Palette — ENHANCED VADHAIYAAN LUXURY */
+  --color-primary: #290000;
+  --color-primary-rgb: 41, 0, 0;
+  /* Client Specified Maroon (C-65% M-100% Y-100% K-76%) */
+  --color-secondary: #D4AF37;
+  /* Shimmering Royal Gold */
+  --color-accent: #D4AF37;
+  /* Consistent Gold for accents */
+  --color-bg: #FDFDFB;
+  /* Off-White Cream for better contrast */
+  --color-champagne: #F5E6D3;
+  /* Soft Champagne Neutral */
+  --color-white: #FFFFFF;
+  --color-charcoal: #121212;
+  /* True Luxury Black */
+  --color-text: #2D2411;
+  /* Warm Deep Brown for text */
+  --color-text-muted: #6B5E4C;
+
+  /* Enhanced Multi-Stop Gradients */
+  --gold-gradient: linear-gradient(135deg, #B8860B 0%, #F1E5AC 50%, #D4AF37 100%);
+  --maroon-gradient: linear-gradient(135deg, #1A0000 0%, #290000 50%, #451010 100%);
+
+  /* Typography — LUXURY SERIF & CLEAN SANS */
+  --font-display: 'Cormorant Garamond', serif;
+  --font-title: 'Playfair Display', serif;
+  --font-ui: 'Jost', sans-serif;
+  --font-body: 'Jost', sans-serif;
+
+  /* Spacing System */
+  --section-padding-desktop: 120px 0;
+  --section-padding-mobile: 80px 20px;
+
+  /* Transitions */
+  --transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: all 0.3s ease;
+
+  /* Layered Luxury Shadows (Soft & Realistic) */
+  --luxury-shadow: 0 10px 30px rgba(0, 0, 0, 0.05), 0 20px 60px rgba(var(--color-primary-rgb), 0.08);
+  --gold-border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+/* Glassmorphism Refinement */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.8;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Typography Base */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.italic {
+  font-style: italic;
+}
+
+.script-accent {
+  font-family: var(--font-script);
+  font-weight: 400;
+  /* Use for 1-2 words only */
+}
+
+.label-caps {
+  font-family: var(--font-ui);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Global Elements */
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition-fast);
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+/* Base Components */
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section {
+  padding: var(--section-padding-desktop);
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: var(--section-padding-mobile);
+  }
+}
+
+/* Buttons — Refined V2 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 36px;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  /* Subtle radius */
+  transition: var(--transition-fast);
+  z-index: 1;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 100%;
+  background: var(--color-primary-light);
+  transition: var(--transition-smooth);
+  z-index: -1;
+}
+
+.btn:hover::before {
+  width: 100%;
+}
+
+.btn-primary {
+  background: var(--maroon-gradient);
+  color: var(--color-white);
+  box-shadow: 0 4px 15px rgba(var(--color-primary-rgb), 0.3);
+}
+
+.btn-gold {
+  background: var(--gold-gradient);
+  color: #2D2411;
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(198, 167, 94, 0.3);
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(198, 167, 94, 0.4);
+}
+
+.btn-outline {
+  border: 1px solid var(--color-primary);
+  color: var(--color-primary);
+  background: transparent;
+}
+
+.btn-outline:hover {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+.btn-outline.white {
+  border-color: var(--color-white);
+  color: var(--color-white);
+}
+
+.btn-outline.white:hover {
+  background: var(--color-white);
+  color: var(--color-primary);
+}
+
+/* Watermark Backgrounds */
+.bg-watermark {
+  position: relative;
+  overflow: hidden;
+}
+
+.bg-watermark::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url('/assets/floral-pattern.svg');
+  /* Fallback pattern */
+  background-repeat: repeat;
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Decorative Motifs & Rules */
+.section-heading-rule {
+  width: 48px;
+  height: 2px;
+  background-color: var(--color-primary);
+  margin-bottom: 20px;
+}
+
+.watermark-motif {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.06;
+  z-index: 0;
+}
+
+/* Animations — Staggered Fades */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-on-scroll.active {
+  opacity: 1;
+  transform: translateY(0);
+}
