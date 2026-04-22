@@ -75,13 +75,14 @@
   text-align: center;
 }
 .footer__credit {
-  font-size: 0.68rem !important;
-  opacity: 0.6;
+  font-size: 1.15rem;      /* make the whole "Built by ..." bigger */
+  font-weight: 600;
+  margin-top: 8px;
 }
+
 .footer__credit-link {
-  color: var(--gold-400);
-  text-decoration: none;
-  transition: opacity 0.2s;
+  font-size: 1.25em;       /* make just "webibi.tech" even bigger */
+  font-weight: 800;
 }
 .footer__credit-link:hover {
   opacity: 0.8;
