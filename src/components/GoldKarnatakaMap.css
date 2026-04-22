@@ -1,0 +1,86 @@
+/* ===========================
+   GoldKarnatakaMap
+   =========================== */
+
+.kt-map {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.kt-map--loaded {
+  opacity: 1;
+}
+
+.kt-map__svg {
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  filter: drop-shadow(0 0 40px rgba(212, 175, 55, 0.06));
+}
+
+/* District path transitions */
+.kt-map__district {
+  transition: fill 0.3s ease;
+}
+.kt-map__district:hover {
+  fill: rgba(212, 175, 55, 0.12);
+}
+
+/* City pin entrance */
+.kt-map__pin {
+  opacity: 0;
+  animation: ktPinIn 0.5s ease forwards;
+}
+
+@keyframes ktPinIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* HQ pulse */
+.kt-map__hq-pulse {
+  animation: ktHqPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes ktHqPulse {
+  0%, 100% { r: 8; opacity: 0.4; }
+  50% { r: 14; opacity: 0.1; }
+}
+
+/* City dot glow */
+.kt-map__city-dot {
+  animation: ktCityGlow 3s ease-in-out infinite;
+}
+
+@keyframes ktCityGlow {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.7; }
+}
+
+/* Coverage rings */
+.kt-map__ring {
+  opacity: 0.5;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .kt-map__svg {
+    max-width: 320px;
+  }
+}
+
+@media (max-width: 480px) {
+  .kt-map__svg {
+    max-width: 280px;
+  }
+}

@@ -1,0 +1,341 @@
+/* Navbar v2 */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(20px, 5vw, 60px);
+  background: rgba(5, 5, 5, 0.7);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.12);
+  transition: background 0.4s ease, border-color 0.4s ease;
+  overflow: visible;
+}
+
+.nav--scrolled {
+  background: rgba(5, 5, 5, 0.92);
+  border-bottom-color: var(--gold-border);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.6);
+}
+
+/* Logo */
+.nav__logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.nav__logo-img {
+  height: 110px;
+  width: auto;
+  object-fit: contain;
+  transition: filter 0.4s ease;
+  max-width: 320px;
+  /* Logo is intentionally larger than the navbar — feels bold & premium */
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.6));
+}
+
+.nav__logo-img--glow {
+  filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.45));
+}
+
+/* Desktop links */
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.nav__link {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  position: relative;
+  padding-bottom: 3px;
+  transition: color 0.25s ease;
+}
+
+.nav__link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background: var(--grad-gold);
+  transition: width 0.3s var(--ease-smooth);
+  transform-origin: left;
+}
+
+.nav__link:hover,
+.nav__link--active {
+  color: var(--gold-400);
+}
+
+.nav__link:hover::after,
+.nav__link--active::after {
+  width: 100%;
+}
+
+/* CTA */
+.nav__cta {
+  padding: 9px 20px;
+  font-size: 0.76rem;
+  flex-shrink: 0;
+}
+
+/* ── Mobile center brand text — hidden on desktop ── */
+.nav__brand-center {
+  display: none;
+}
+
+/* Hamburger */
+.nav__burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  z-index: 1100;
+}
+
+.nav__burger span {
+  display: block;
+  width: 24px;
+  height: 1.5px;
+  background: var(--gold-400);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  transform-origin: center;
+}
+
+.nav__burger--open span:nth-child(1) {
+  transform: translateY(6.5px) rotate(45deg);
+}
+
+.nav__burger--open span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.nav__burger--open span:nth-child(3) {
+  transform: translateY(-6.5px) rotate(-45deg);
+}
+
+/* Mobile overlay */
+.nav-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 5, 5, 0.97);
+  backdrop-filter: blur(24px);
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.nav-overlay--open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.nav-overlay__links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 8px;
+}
+
+.nav-overlay__item--in {
+  animation: heroFadeUp 0.5s var(--ease-smooth) both;
+}
+
+.nav-overlay__link {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: color 0.25s ease;
+}
+
+.nav-overlay__link:hover {
+  color: var(--gold-400);
+}
+
+.nav-overlay__tag {
+  margin-top: 28px;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-border);
+  font-family: var(--font-body);
+}
+
+/* ============================================================
+   ── MOBILE NAVBAR ──
+   Logo LEFT (big) · "Utsavira" CENTER (animated) · Burger RIGHT
+   ============================================================ */
+@media (max-width: 900px) {
+  .nav__links,
+  .nav__cta {
+    display: none !important;
+  }
+
+  .nav__burger {
+    display: flex;
+    order: 3; /* Hamburger stays on the right */
+  }
+
+  .nav__logo {
+    order: 1; /* Logo stays on the left */
+    flex-shrink: 0;
+    margin-left: 0;
+  }
+
+  .nav__logo-img {
+    height: 100px;
+    max-width: 220px;
+  }
+
+  .nav {
+    height: 68px;
+    padding: 0 16px;
+  }
+
+  /* ── Center brand text with shimmer animation ── */
+  .nav__brand-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    order: 2; /* Center position */
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    gap: 1.5px;
+    pointer-events: none;
+  }
+
+  .nav__brand-letter {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    font-style: italic;
+    letter-spacing: 0.08em;
+    display: inline-block;
+    background: linear-gradient(
+      105deg,
+      #A07820 0%, #C9A227 15%, #F5E6A3 30%,
+      #FFE88A 50%, #F5E6A3 70%, #C9A227 85%, #A07820 100%
+    );
+    background-size: 300% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation:
+      navBrandShimmer 4s linear infinite,
+      navLetterFloat 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.3));
+  }
+
+  /* Staggered float for each letter — creates a wave effect */
+  .nav__brand-letter:nth-child(1) { animation-delay: 0s, 0s; }
+  .nav__brand-letter:nth-child(2) { animation-delay: 0.08s, 0.15s; }
+  .nav__brand-letter:nth-child(3) { animation-delay: 0.16s, 0.3s; }
+  .nav__brand-letter:nth-child(4) { animation-delay: 0.24s, 0.45s; }
+  .nav__brand-letter:nth-child(5) { animation-delay: 0.32s, 0.6s; }
+  .nav__brand-letter:nth-child(6) { animation-delay: 0.4s, 0.75s; }
+  .nav__brand-letter:nth-child(7) { animation-delay: 0.48s, 0.9s; }
+  .nav__brand-letter:nth-child(8) { animation-delay: 0.56s, 1.05s; }
+
+  /* Mobile overlay refinements */
+  .nav-overlay__links {
+    gap: 28px;
+  }
+
+  .nav-overlay__link {
+    font-size: clamp(1.6rem, 7vw, 2.2rem);
+    letter-spacing: 0.04em;
+    position: relative;
+    padding: 4px 0;
+  }
+
+  /* Gold underline decoration on mobile menu items */
+  .nav-overlay__link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    width: 0;
+    height: 1px;
+    background: var(--grad-gold);
+    transform: translateX(-50%);
+    transition: width 0.3s ease;
+  }
+  .nav-overlay__link:hover::after {
+    width: 80%;
+  }
+
+  /* CTA in overlay */
+  .nav-overlay .btn-primary {
+    width: calc(100% - 80px);
+    max-width: 280px;
+    padding: 16px 28px;
+    font-size: 0.84rem;
+  }
+
+  .nav-overlay__tag {
+    margin-top: 32px;
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav {
+    height: 64px;
+    padding: 0 12px;
+  }
+  .nav__logo-img {
+    height: 90px;
+    max-width: 190px;
+  }
+  .nav__brand-letter {
+    font-size: 1.15rem;
+  }
+}
+
+/* ============================================================
+   ── BRAND TEXT KEYFRAMES ──
+   ============================================================ */
+
+/* Shimmer sweep across the gold gradient text */
+@keyframes navBrandShimmer {
+  0%   { background-position: -300% center; }
+  100% { background-position: 300% center; }
+}
+
+/* Subtle floating wave per letter */
+@keyframes navLetterFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-2px); }
+}

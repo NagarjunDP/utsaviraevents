@@ -1,0 +1,145 @@
+/* Numbers.css */
+.numbers-section {
+  background: var(--bg-0);
+  padding-top: clamp(72px, 10vw, 120px);
+  padding-bottom: clamp(72px, 10vw, 120px);
+}
+
+.numbers__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  max-width: 800px;
+  margin: 0 auto 48px;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.numbers__grid--vis { opacity: 1; }
+
+.numbers__card {
+  text-align: center;
+  padding: clamp(40px, 6vw, 72px) 32px;
+  background: var(--bg-1);
+  display: flex; flex-direction: column;
+  align-items: center; gap: 8px;
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.6s var(--ease-smooth), transform 0.6s var(--ease-smooth);
+}
+.numbers__grid--vis .numbers__card { opacity: 1; transform: none; }
+
+.numbers__accent {
+  width: 60px; height: 3px;
+  background: var(--grad-gold);
+  border-radius: 2px;
+  margin-bottom: 12px;
+}
+
+.numbers__value {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1;
+  background: var(--grad-gold-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.numbers__label {
+  font-family: var(--font-body);
+  font-size: clamp(0.8rem, 1.2vw, 0.92rem);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.numbers__sub {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  color: var(--gold-border);
+  font-style: italic;
+}
+
+/* Blockquote */
+.numbers__quote {
+  max-width: 700px;
+  margin: 0 auto;
+  border: 1px solid var(--gold-border);
+  background: var(--gold-glow);
+  padding: clamp(24px, 4vw, 40px) clamp(24px, 5vw, 56px);
+  border-radius: 2px;
+  text-align: center;
+  opacity: 0; transform: translateY(20px);
+  transition: opacity 0.7s var(--ease-smooth) 0.5s, transform 0.7s var(--ease-smooth) 0.5s;
+}
+.numbers__quote.revealed { opacity: 1; transform: none; }
+
+.numbers__quote-kn {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  color: var(--gold-200);
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+.numbers__quote-en {
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 768px) {
+  .numbers-section {
+    padding-top: clamp(56px, 8vw, 80px);
+    padding-bottom: clamp(56px, 8vw, 80px);
+  }
+
+  .numbers__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    margin-bottom: 36px;
+  }
+
+  .numbers__card {
+    padding: clamp(28px, 5vw, 48px) 16px;
+    gap: 6px;
+  }
+
+  .numbers__accent {
+    width: 40px;
+    margin-bottom: 8px;
+  }
+
+  .numbers__value {
+    font-size: clamp(2.2rem, 10vw, 3.5rem);
+  }
+
+  .numbers__label {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+  }
+
+  .numbers__sub {
+    font-size: 0.7rem;
+  }
+
+  .numbers__quote {
+    padding: 24px 20px;
+  }
+  .numbers__quote-kn {
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+  .numbers__quote-en {
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .numbers__grid {
+    grid-template-columns: 1fr;
+    gap: 1px;
+  }
+}

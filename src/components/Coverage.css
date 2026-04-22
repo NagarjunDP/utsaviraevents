@@ -1,0 +1,123 @@
+/* Coverage v2 */
+.coverage-section {
+  background: var(--bg-1);
+  background-image: repeating-linear-gradient(
+    45deg, transparent, transparent 40px,
+    rgba(212,175,55,0.02) 40px, rgba(212,175,55,0.02) 41px
+  );
+}
+
+.coverage__inner {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 72px;
+  align-items: start;
+}
+
+/* Map side */
+.coverage__map {
+  opacity: 0; transform: translateX(-40px);
+  transition: opacity 0.8s var(--ease-smooth), transform 0.8s var(--ease-smooth);
+}
+.coverage__inner--vis .coverage__map { opacity: 1; transform: none; }
+
+.map-heading { margin-bottom: 32px; }
+
+.map-art { display: flex; justify-content: center; }
+
+/* Cities side */
+.coverage__cities {
+  display: flex; flex-direction: column;
+  gap: 14px;
+  padding-top: 12px;
+  opacity: 0; transform: translateX(40px);
+  transition: opacity 0.8s var(--ease-smooth) 0.15s, transform 0.8s var(--ease-smooth) 0.15s;
+}
+.coverage__inner--vis .coverage__cities { opacity: 1; transform: none; }
+
+.city-row {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(212,175,55,0.06);
+}
+
+.city-row__name {
+  font-family: var(--font-body);
+  font-size: 0.9rem; font-weight: 600;
+  color: var(--text-primary);
+  display: block; margin-bottom: 2px;
+}
+
+.city-row__desc {
+  font-family: var(--font-body);
+  font-size: 0.78rem; color: var(--text-muted);
+  display: block; line-height: 1.5;
+}
+
+.coverage__cta {
+  font-family: var(--font-body);
+  font-size: 0.82rem; font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--gold-400);
+  text-decoration: none;
+  margin-top: 8px;
+  padding: 12px 0;
+  border-top: 1px solid var(--gold-border);
+  transition: letter-spacing 0.2s ease;
+  display: block;
+}
+.coverage__cta:hover { letter-spacing: 0.08em; }
+
+@media (max-width: 1024px) {
+  .coverage__inner { grid-template-columns: 1fr; gap: 40px; }
+  .coverage__map, .coverage__cities { opacity: 1; transform: none; }
+  .karnataka-svg { max-width: 280px; }
+}
+
+@media (max-width: 768px) {
+  .coverage__inner {
+    gap: 32px;
+  }
+
+  /* Center heading */
+  .map-heading {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .map-heading .section-label,
+  .map-heading .section-title,
+  .map-heading .section-desc {
+    text-align: center;
+  }
+  .map-heading .section-desc {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Center the map */
+  .map-art {
+    justify-content: center;
+  }
+  .karnataka-svg {
+    max-width: 240px;
+  }
+
+  /* City rows */
+  .city-row {
+    gap: 10px;
+    padding: 8px 0;
+  }
+  .city-row__name {
+    font-size: 0.85rem;
+  }
+  .city-row__desc {
+    font-size: 0.74rem;
+  }
+
+  /* CTA centered */
+  .coverage__cta {
+    text-align: center;
+    font-size: 0.8rem;
+    padding: 14px 0;
+  }
+}

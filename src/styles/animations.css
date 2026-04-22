@@ -1,0 +1,111 @@
+/* ============================================================
+   ANIMATIONS.CSS — Utsavira Events v2 Keyframes
+   ============================================================ */
+
+/* Gold shimmer sweep — hero title only */
+@keyframes shimmer {
+  0%   { background-position: -300% center; }
+  100% { background-position: 300% center; }
+}
+
+/* Marquee scroll left */
+@keyframes marqueeLeft {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* Marquee scroll right */
+@keyframes marqueeRight {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
+
+/* Floating orbs */
+@keyframes floatOrb {
+  0%, 100% { transform: translateY(0) scale(1); }
+  40%       { transform: translateY(-40px) scale(1.06); }
+  70%       { transform: translateY(20px) scale(0.96); }
+}
+
+/* Bangalore map pulse */
+@keyframes mapPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%       { transform: scale(2.8); opacity: 0; }
+}
+
+/* Founder circle glow */
+@keyframes founderGlow {
+  0%, 100% { box-shadow: 0 0 40px rgba(212,175,55,0.25); }
+  50%       { box-shadow: 0 0 80px rgba(212,175,55,0.5); }
+}
+
+/* Slow spin (mandala background) */
+@keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* Scroll arrow bounce */
+@keyframes scrollBounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%       { transform: translateX(-50%) translateY(10px); }
+}
+
+/* WhatsApp pulse */
+@keyframes waPulse {
+  0%, 100% { box-shadow: 0 4px 24px rgba(212,175,55,0.4); }
+  50%       { box-shadow: 0 4px 48px rgba(212,175,55,0.7), 0 0 0 10px rgba(212,175,55,0.06); }
+}
+.whatsapp-fab { animation: waPulse 2.5s ease-in-out infinite; }
+
+/* Phone pulse */
+@keyframes phonePulse {
+  0%, 100% { box-shadow: 0 4px 20px rgba(212,175,55,0.2); }
+  50%       { box-shadow: 0 4px 32px rgba(212,175,55,0.4), 0 0 0 8px rgba(212,175,55,0.04); }
+}
+.phone-fab { animation: phonePulse 3s ease-in-out infinite; }
+
+/* Step connector line draw */
+@keyframes drawLine {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+
+/* Counter number up */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Hero entrance per element */
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translateY(24px); filter: blur(8px); }
+  to   { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+/* Border glow pulse */
+@keyframes borderGlow {
+  0%, 100% { border-color: var(--gold-border); }
+  50%       { border-color: rgba(212,175,55,0.5); }
+}
+
+/* Fade in */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Testimonial crossfade */
+@keyframes testimonialIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Ring spin */
+@keyframes ringSpinCW  { from { transform: translate(-50%,-50%) rotate(0); }   to { transform: translate(-50%,-50%) rotate(360deg); }  }
+@keyframes ringSpinCCW { from { transform: translate(-50%,-50%) rotate(0); }   to { transform: translate(-50%,-50%) rotate(-360deg); } }
+
+/* Utility classes */
+.anim-hero-1 { animation: heroFadeUp 0.9s var(--ease-smooth) 0.1s both; }
+.anim-hero-2 { animation: heroFadeUp 0.9s var(--ease-smooth) 0.3s both; }
+.anim-hero-3 { animation: heroFadeUp 0.9s var(--ease-smooth) 0.5s both; }
+.anim-hero-4 { animation: heroFadeUp 0.9s var(--ease-smooth) 0.7s both; }
+.anim-hero-5 { animation: heroFadeUp 0.9s var(--ease-smooth) 0.9s both; }
+.anim-hero-6 { animation: heroFadeUp 0.9s var(--ease-smooth) 1.1s both; }

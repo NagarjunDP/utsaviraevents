@@ -1,0 +1,675 @@
+/* ============================================================
+   GLOBALS.CSS — Utsavira Events v2 Design System
+   ============================================================ */
+
+/* === COLOR SYSTEM === */
+:root {
+  /* Backgrounds — layered depth */
+  --bg-0: #050505;
+  --bg-1: #0C0C0C;
+  --bg-2: #111111;
+  --bg-3: #181818;
+
+  /* Gold System */
+  --gold-100: #FFF8DC;
+  --gold-200: #F5E6A3;
+  --gold-300: #E8C96B;
+  --gold-400: #D4AF37;
+  --gold-500: #C9A227;
+  --gold-600: #A07820;
+  --gold-glow: rgba(212, 175, 55, 0.12);
+  --gold-border: rgba(212, 175, 55, 0.20);
+  --gold-border-hover: rgba(212, 175, 55, 0.65);
+
+  /* Text */
+  --text-primary: #FFFFFF;
+  --text-secondary: #F0E8D0;
+  --text-muted: rgba(240, 232, 208, 0.55);
+  --text-gold: #D4AF37;
+
+  /* Gradients */
+  --grad-gold: linear-gradient(135deg, #C9A227 0%, #F5E6A3 45%, #D4AF37 70%, #A07820 100%);
+  --grad-gold-text: linear-gradient(110deg, #C9A227, #FFE88A, #D4AF37);
+  --grad-section-top: linear-gradient(180deg, #050505 0%, #0C0C0C 100%);
+  --grad-glow-center: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(212, 175, 55, 0.07) 0%, transparent 100%);
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-script: 'Dancing Script', cursive;
+  --font-kannada: 'Noto Serif Kannada', serif;
+
+  /* Fluid type scale */
+  --size-hero: clamp(3.5rem, 10vw, 8.5rem);
+  --size-title: clamp(2.4rem, 5.5vw, 5rem);
+  --size-heading: clamp(1.8rem, 3.5vw, 3.2rem);
+  --size-sub: clamp(1.1rem, 1.8vw, 1.5rem);
+  --size-body: clamp(0.95rem, 1.3vw, 1.05rem);
+  --size-label: 0.78rem;
+
+  /* Spacing */
+  --section-py: clamp(72px, 10vw, 120px);
+  --container-max: 1240px;
+  --container-px: clamp(20px, 5vw, 64px);
+
+  /* Transitions */
+  --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* === RESET === */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-0);
+  color: var(--text-secondary);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+::selection {
+  background: rgba(212, 175, 55, 0.3);
+  color: var(--text-primary);
+}
+
+/* === LAYOUT === */
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--container-px);
+}
+
+.section {
+  padding: var(--section-py) 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* === SCROLLBAR === */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-0);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-400);
+}
+
+/* === SCROLL PROGRESS BAR === */
+#progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold-500), var(--gold-200));
+  z-index: 99999;
+  width: 0%;
+  opacity: 0;
+  transition: width 0.1s linear;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+/* === CUSTOM CURSOR (desktop only) === */
+.cursor-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--gold-400);
+  border-radius: 50%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+}
+
+.cursor-ring {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 99997;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s var(--ease-smooth), height 0.2s var(--ease-smooth), border-color 0.2s;
+}
+
+@media (max-width: 768px) {
+
+  .cursor-dot,
+  .cursor-ring {
+    display: none;
+  }
+
+  body {
+    cursor: auto;
+  }
+}
+
+/* === SECTION HEADING PATTERN === */
+.section-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.section-ornament svg {
+  flex-shrink: 0;
+}
+
+.section-ornament--left {
+  justify-content: flex-start;
+}
+
+.section-label {
+  font-family: var(--font-body);
+  font-size: var(--size-label);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-400);
+  margin-bottom: 12px;
+}
+
+.section-label--center {
+  text-align: center;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: var(--size-heading);
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.12;
+  margin-bottom: 8px;
+}
+
+.section-title--center {
+  text-align: center;
+}
+
+.section-title-gold {
+  font-family: var(--font-display);
+  font-size: var(--size-heading);
+  font-weight: 700;
+  background: var(--grad-gold-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.12;
+  margin-bottom: 20px;
+}
+
+.section-title-gold--center {
+  text-align: center;
+}
+
+.section-desc {
+  font-size: var(--size-body);
+  color: var(--text-muted);
+  line-height: 1.85;
+  max-width: 560px;
+}
+
+.section-desc--center {
+  text-align: center;
+  margin: 0 auto;
+}
+
+/* === GOLD RULE === */
+.gold-rule {
+  width: 60px;
+  height: 3px;
+  background: var(--grad-gold);
+  border-radius: 2px;
+  margin: 20px 0;
+}
+
+.gold-rule--center {
+  margin: 20px auto;
+}
+
+/* === ORNAMENT DIVIDER SVG === */
+.ornament-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 32px 0;
+}
+
+/* === BUTTONS === */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--grad-gold);
+  color: #050505;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 14px 28px;
+  border-radius: 3px;
+  border: none;
+  cursor: pointer;
+  transition: box-shadow 0.3s ease, transform 0.3s var(--ease-spring);
+  box-shadow: 0 4px 24px rgba(212, 175, 55, 0.25);
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.5s ease;
+}
+
+.btn-primary:hover::after {
+  transform: translateX(100%);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(212, 175, 55, 0.4);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--gold-400);
+  border: 1.5px solid var(--gold-400);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 13px 28px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.btn-outline:hover {
+  background: rgba(212, 175, 55, 0.1);
+  border-color: var(--gold-300);
+  color: var(--gold-200);
+  transform: translateY(-2px);
+}
+
+/* === CARDS === */
+.card-base {
+  background: var(--bg-2);
+  border: 1px solid var(--gold-border);
+  border-radius: 8px;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s var(--ease-smooth);
+}
+
+.card-base:hover {
+  border-color: var(--gold-border-hover);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(212, 175, 55, 0.3);
+  transform: translateY(-6px);
+}
+
+/* === GOLD TEXT === */
+.gold-text {
+  background: var(--grad-gold-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* === REVEAL ANIMATION === */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.75s var(--ease-smooth), transform 0.75s var(--ease-smooth);
+}
+
+.reveal.reveal-left {
+  transform: translateX(-40px);
+}
+
+.reveal.reveal-right {
+  transform: translateX(40px);
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+.reveal:nth-child(2) {
+  transition-delay: 0.1s;
+}
+
+.reveal:nth-child(3) {
+  transition-delay: 0.2s;
+}
+
+.reveal:nth-child(4) {
+  transition-delay: 0.3s;
+}
+
+.reveal:nth-child(5) {
+  transition-delay: 0.4s;
+}
+
+.reveal:nth-child(6) {
+  transition-delay: 0.5s;
+}
+
+/* === DIAGONAL GOLD PATTERN (Weddings block bg) === */
+.bg-diagonal-pattern {
+  background-image: repeating-linear-gradient(45deg,
+      transparent,
+      transparent 40px,
+      rgba(212, 175, 55, 0.025) 40px,
+      rgba(212, 175, 55, 0.025) 41px);
+}
+
+/* === FAB STACK (Phone + WhatsApp) === */
+.fab-stack {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  z-index: 1000;
+}
+
+.whatsapp-fab,
+.phone-fab {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s var(--ease-spring), box-shadow 0.3s ease;
+  text-decoration: none;
+}
+
+.whatsapp-fab {
+  background: var(--grad-gold);
+  box-shadow: 0 4px 24px rgba(212, 175, 55, 0.4);
+}
+.whatsapp-fab:hover {
+  transform: scale(1.1) translateY(-3px);
+  box-shadow: 0 8px 40px rgba(212, 175, 55, 0.6);
+}
+.whatsapp-fab svg {
+  width: 28px;
+  height: 28px;
+  fill: #050505;
+}
+
+.phone-fab {
+  background: var(--grad-gold);
+  box-shadow: 0 4px 24px rgba(212, 175, 55, 0.4);
+}
+.phone-fab:hover {
+  transform: scale(1.1) translateY(-3px);
+  box-shadow: 0 8px 40px rgba(212, 175, 55, 0.6);
+}
+.phone-fab svg {
+  width: 24px;
+  height: 24px;
+  fill: #050505;
+}
+
+/* === GOLD HR === */
+.gold-hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-400), transparent);
+  opacity: 0.35;
+}
+
+/* === FORM INPUTS === */
+.form-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--gold-border);
+  border-radius: 4px;
+  padding: 14px 16px;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.form-input:focus {
+  border-color: var(--gold-400);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.12);
+}
+
+.form-input::placeholder {
+  color: var(--text-muted);
+}
+
+select.form-input option {
+  background: var(--bg-2);
+  color: var(--text-primary);
+}
+
+textarea.form-input {
+  resize: vertical;
+  min-height: 110px;
+}
+
+/* === PROCESS STEP CIRCLE === */
+.step-circle {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold-400);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+  background: var(--bg-2);
+  box-shadow: 0 0 24px rgba(212, 175, 55, 0.15);
+}
+
+/* === STARS === */
+.stars {
+  color: var(--gold-400);
+  letter-spacing: 2px;
+  font-size: 1.1rem;
+}
+
+/* === ACCESSIBILITY === */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--gold-400);
+  color: #050505;
+  padding: 8px 16px;
+  z-index: 100000;
+  font-weight: 700;
+  text-decoration: none;
+  transition: top 0.3s ease;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* Scrollbar hide utility */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+
+/* ============================================================
+   MOBILE GLOBAL OVERRIDES — Center Everything & Clean UI
+   ============================================================ */
+@media (max-width: 768px) {
+  :root {
+    --section-py: clamp(56px, 8vw, 80px);
+    --container-px: 20px;
+  }
+
+  /* All section headings centered on mobile */
+  .section-label {
+    text-align: center;
+  }
+
+  .section-title {
+    text-align: center;
+  }
+
+  .section-title-gold {
+    text-align: center;
+  }
+
+  .section-desc {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 100%;
+  }
+
+  /* Gold rule centered */
+  .gold-rule {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Ornament centered */
+  .ornament-divider {
+    margin: 20px 0;
+  }
+
+  .ornament-divider svg {
+    max-width: 240px;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Buttons full-width and bigger touch targets */
+  .btn-primary,
+  .btn-outline {
+    width: 100%;
+    padding: 16px 24px;
+    font-size: 0.84rem;
+    justify-content: center;
+  }
+
+  /* Cards softer hover on mobile */
+  .card-base:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(212, 175, 55, 0.2);
+  }
+
+  /* Reveal animations simplified for mobile */
+  .reveal.reveal-left,
+  .reveal.reveal-right {
+    transform: translateY(24px);
+  }
+
+  /* FAB stack — smaller on mobile */
+  .fab-stack {
+    bottom: 20px;
+    right: 16px;
+    gap: 10px;
+  }
+
+  .whatsapp-fab,
+  .phone-fab {
+    width: 48px;
+    height: 48px;
+  }
+
+  .whatsapp-fab svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .phone-fab svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* Form inputs — bigger touch targets */
+  .form-input {
+    padding: 16px;
+    font-size: 16px;
+    /* prevents iOS zoom */
+    border-radius: 6px;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --container-px: 16px;
+  }
+}

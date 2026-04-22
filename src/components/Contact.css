@@ -1,0 +1,196 @@
+/* Contact v2 */
+.contact-section {
+  background: var(--bg-1);
+  background-image: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(212,175,55,0.04), transparent);
+}
+.contact__header { text-align: center; margin-bottom: 56px; }
+
+.contact__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 0;
+  align-items: start;
+  border: 1px solid var(--gold-border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.contact__info { position: relative; }
+.contact__info-inner {
+  padding: clamp(32px, 5vw, 56px);
+  height: 100%;
+  background: var(--bg-2);
+  position: relative;
+}
+
+/* Vertical gold separator */
+.contact__divider {
+  display: none; /* hidden — we use border instead */
+}
+
+/* Info rows */
+.cinfo-row {
+  display: flex; gap: 14px; align-items: flex-start;
+  margin-bottom: 24px;
+}
+.cinfo-row:last-of-type { margin-bottom: 0; }
+
+.cinfo-icon-wrap {
+  width: 42px; height: 42px;
+  border-radius: 8px;
+  background: var(--gold-glow);
+  border: 1px solid var(--gold-border);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.cinfo-label {
+  font-family: var(--font-body);
+  font-size: 0.65rem; font-weight: 700;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--gold-400); margin-bottom: 3px;
+}
+.cinfo-val {
+  font-family: var(--font-body);
+  font-size: 0.88rem; color: var(--text-muted);
+  line-height: 1.5;
+  white-space: pre-line;
+}
+.cinfo-val--link {
+  color: var(--text-muted);
+  transition: color 0.2s ease;
+  display: block;
+  cursor: pointer;
+}
+.cinfo-val--link:hover { color: var(--gold-400); }
+
+/* Form area */
+.contact__form-area {
+  padding: clamp(32px, 5vw, 56px);
+  border-left: 1px solid var(--gold-border);
+  background: var(--bg-1);
+}
+
+.form-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+  font-weight: 700; color: var(--text-primary);
+  margin-bottom: 24px;
+}
+
+.booking-form { display: flex; flex-direction: column; gap: 16px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-label {
+  font-family: var(--font-body);
+  font-size: 0.7rem; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--text-muted);
+}
+.form-submit {
+  width: 100%; justify-content: center;
+  padding: 16px 32px;
+  font-size: 0.88rem; margin-top: 4px;
+}
+
+/* Success */
+.contact__success {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; gap: 14px;
+  padding: 48px 24px; min-height: 360px;
+  animation: fadeIn 0.5s ease;
+}
+.contact__success-icon { font-size: 2.8rem; margin-bottom: 8px; }
+.contact__success h3 {
+  font-family: var(--font-display);
+  font-size: 2rem; color: var(--gold-400);
+}
+.contact__success p {
+  font-family: var(--font-body);
+  color: var(--text-muted); max-width: 300px;
+  line-height: 1.7; font-size: 0.9rem;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .contact__grid { grid-template-columns: 1fr; }
+  .contact__form-area { border-left: none; border-top: 1px solid var(--gold-border); }
+}
+
+@media (max-width: 768px) {
+  .contact__header {
+    margin-bottom: 36px;
+  }
+
+  .contact__grid {
+    border-radius: 6px;
+  }
+
+  .contact__info-inner {
+    padding: 28px 20px;
+  }
+
+  /* Center contact info on mobile */
+  .cinfo-row {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 20px;
+    gap: 10px;
+  }
+
+  .cinfo-icon-wrap {
+    width: 44px;
+    height: 44px;
+  }
+
+  .cinfo-label {
+    font-size: 0.62rem;
+    margin-bottom: 2px;
+  }
+  .cinfo-val {
+    font-size: 0.84rem;
+  }
+
+  /* Form area */
+  .contact__form-area {
+    padding: 28px 20px;
+  }
+
+  .form-heading {
+    text-align: center;
+    font-size: clamp(1.3rem, 5vw, 1.6rem);
+    margin-bottom: 20px;
+  }
+
+  .booking-form {
+    gap: 14px;
+  }
+
+  .form-submit {
+    padding: 16px 24px;
+    font-size: 0.84rem;
+  }
+
+  /* Success state */
+  .contact__success {
+    padding: 36px 20px;
+    min-height: 280px;
+    gap: 12px;
+  }
+  .contact__success-icon {
+    font-size: 2.4rem;
+  }
+  .contact__success h3 {
+    font-size: 1.6rem;
+  }
+  .contact__success p {
+    font-size: 0.85rem;
+    max-width: 260px;
+  }
+}
+
+@media (max-width: 600px) {
+  .form-row { grid-template-columns: 1fr; }
+}
