@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { MapPin, Phone, Mail, Instagram, Globe } from 'lucide-react';
+import { MapPin, Mail, Instagram, Globe } from 'lucide-react';
 import './Contact.css';
 
 const eventTypes = ['Wedding','Corporate Event','Birthday Party','DJ Event','College Event','Private Party','VIP Experience','Custom Event'];
@@ -10,7 +10,6 @@ export default function Contact() {
   const [vis, setVis] = useState(false);
   const [form, setForm] = useState({ name:'', phone:'', email:'', type:'', date:'', guests:'', message:'' });
   const [sent, setSent] = useState(false);
-  const [sending, setSending] = useState(false);
 
   useEffect(() => {
     const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setVis(true); obs.disconnect(); } }, { threshold: 0.1 });
@@ -22,14 +21,12 @@ export default function Contact() {
 
   const onSubmit = e => {
     e.preventDefault();
-    setSending(true);
-    const msg = encodeURIComponent(
-      `Hi Utsavira Events! Booking enquiry:\n\nName: ${form.name}\nPhone: ${form.phone}\nEmail: ${form.email}\nEvent: ${form.type}\nDate: ${form.date}\nGuests: ${form.guests}\nMessage: ${form.message}`
+    const subject = encodeURIComponent(`Booking enquiry - ${form.name}`);
+    const body = encodeURIComponent(
+      `Booking enquiry:\n\nName: ${form.name}\nPhone: ${form.phone}\nEmail: ${form.email}\nEvent: ${form.type}\nDate: ${form.date}\nGuests: ${form.guests}\nMessage: ${form.message}`
     );
-    setTimeout(() => {
-      setSending(false); setSent(true);
-      window.open(`https://wa.me/919535484148?text=${msg}`, '_blank');
-    }, 900);
+    window.location.href = `mailto:utsaviraevents@gmail.com?subject=${subject}&body=${body}`;
+    setSent(true);
   };
 
   return (
@@ -50,7 +47,6 @@ export default function Contact() {
 
               {[
                 { Icon: MapPin,    label: 'Address',   val: '99, 4th Main, Ravindra Nagar,\nDasarahalli, Bangalore – 560057', href: null },
-                { Icon: Phone,     label: 'Phone',     val: '+91 9535484148', href: 'tel:+919535484148' },
                 { Icon: Mail,      label: 'Email',     val: 'utsaviraevents@gmail.com', href: 'mailto:utsaviraevents@gmail.com' },
                 { Icon: Instagram, label: 'Instagram', val: '@utsaviraevents', href: 'https://www.instagram.com/utsaviraevents' },
                 { Icon: Globe,     label: 'Coverage',  val: 'All over Karnataka', href: null },
@@ -80,7 +76,7 @@ export default function Contact() {
               <div className="contact__success">
                 <div className="contact__success-icon">✨</div>
                 <h3>Enquiry Sent!</h3>
-                <p>Your details have been sent via WhatsApp. We'll get back to you within 2 hours!</p>
+                <p>Your email app should open with your enquiry. Please send it from there, or email us at <a href="mailto:utsaviraevents@gmail.com">utsaviraevents@gmail.com</a>.</p>
                 <button className="btn-primary" onClick={() => setSent(false)}>Send Another Enquiry</button>
               </div>
             ) : (
@@ -125,8 +121,8 @@ export default function Contact() {
                     <label htmlFor="message" className="form-label">Tell us about your event</label>
                     <textarea id="message" name="message" rows="4" className="form-input" placeholder="Describe your dream event — theme, décor style, special requests..." value={form.message} onChange={onChange} />
                   </div>
-                  <button type="submit" className="btn-primary form-submit" disabled={sending}>
-                    {sending ? 'Sending…' : 'Book Free Consultation ✨'}
+                  <button type="submit" className="btn-primary form-submit">
+                    Book Free Consultation ✨
                   </button>
                 </form>
               </>
