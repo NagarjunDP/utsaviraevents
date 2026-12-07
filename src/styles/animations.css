@@ -33,12 +33,6 @@
   50%       { transform: scale(2.8); opacity: 0; }
 }
 
-/* Founder circle glow */
-@keyframes founderGlow {
-  0%, 100% { box-shadow: 0 0 40px rgba(212,175,55,0.25); }
-  50%       { box-shadow: 0 0 80px rgba(212,175,55,0.5); }
-}
-
 /* Slow spin (mandala background) */
 @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
@@ -47,20 +41,6 @@
   0%, 100% { transform: translateX(-50%) translateY(0); }
   50%       { transform: translateX(-50%) translateY(10px); }
 }
-
-/* WhatsApp pulse */
-@keyframes waPulse {
-  0%, 100% { box-shadow: 0 4px 24px rgba(212,175,55,0.4); }
-  50%       { box-shadow: 0 4px 48px rgba(212,175,55,0.7), 0 0 0 10px rgba(212,175,55,0.06); }
-}
-.whatsapp-fab { animation: waPulse 2.5s ease-in-out infinite; }
-
-/* Phone pulse */
-@keyframes phonePulse {
-  0%, 100% { box-shadow: 0 4px 20px rgba(212,175,55,0.2); }
-  50%       { box-shadow: 0 4px 32px rgba(212,175,55,0.4), 0 0 0 8px rgba(212,175,55,0.04); }
-}
-.phone-fab { animation: phonePulse 3s ease-in-out infinite; }
 
 /* Step connector line draw */
 @keyframes drawLine {
