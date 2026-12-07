@@ -63,7 +63,7 @@ export default function Footer() {
             <div className="footer__col">
               <h4 className="footer__col-heading">Contact</h4>
               <div className="footer__contact">
-                <a href="tel:+919535484148" className="footer__contact-row footer__link">+91 9535484148</a>
+                <a href="" className="footer__contact-row footer__link"></a>
                 <a href="mailto:utsaviraevents@gmail.com" className="footer__contact-row footer__link">utsaviraevents@gmail.com</a>
                 <div className="footer__contact-row footer__contact-addr">
                   99, 4th Main, Ravindra Nagar,<br />Dasarahalli, Bangalore – 560057
